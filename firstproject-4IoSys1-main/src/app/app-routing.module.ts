@@ -10,6 +10,12 @@ import { ListUserComponent } from './list-user/list-user.component';
 import { AddUserComponent } from './add-user/add-user.component';
 import { UserDetailsComponent } from './user-details/user-details.component';
 import { UpdateUserComponent } from './update-user/update-user.component';
+import { ListCommentComponent } from './list-comment/list-comment.component';
+import { AddCommentComponent } from './add-comment/add-comment.component';
+import { UpdateCommentComponent } from './update-comment/update-comment.component';
+import { ListTagComponent } from './list-tag/list-tag.component';
+import { AddTagComponent } from './add-tag/add-tag.component';
+import { UpdateTagComponent } from './update-tag/update-tag.component';
 
 const routes: Routes = [
   { path:'', redirectTo: 'home', pathMatch: 'full' },
@@ -22,6 +28,12 @@ const routes: Routes = [
   { path:'user/add', component: AddUserComponent},
   { path:'user/details/:id', component: UserDetailsComponent},
   { path:'user/update/:id', component: UpdateUserComponent},
+  { path:'comment/list', component: ListCommentComponent},
+  { path:'comment/add', component: AddCommentComponent},
+  { path:'comment/update/:id', component: UpdateCommentComponent},
+  { path:'tag/list', component: ListTagComponent},
+  { path:'tag/add', component: AddTagComponent},
+  { path:'tag/update/:id', component: UpdateTagComponent},
   { path:'annonce', loadChildren: () => import('./annonce/annonce.module').then(m => m.AnnonceModule) },
   { path:'**', component: NotFoundComponent },
 ];

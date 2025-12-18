@@ -17,6 +17,12 @@ import { AddUserComponent } from './add-user/add-user.component';
 import { ListUserComponent } from './list-user/list-user.component';
 import { UserDetailsComponent } from './user-details/user-details.component';
 import { UpdateUserComponent } from './update-user/update-user.component';
+import { ListCommentComponent } from './list-comment/list-comment.component';
+import { AddCommentComponent } from './add-comment/add-comment.component';
+import { UpdateCommentComponent } from './update-comment/update-comment.component';
+import { ListTagComponent } from './list-tag/list-tag.component';
+import { AddTagComponent } from './add-tag/add-tag.component';
+import { UpdateTagComponent } from './update-tag/update-tag.component';
 //import { AnnonceModule } from './annonce/annonce.module';
 
 @NgModule({
@@ -33,7 +39,13 @@ import { UpdateUserComponent } from './update-user/update-user.component';
     AddUserComponent,
     ListUserComponent,
     UserDetailsComponent,
-    UpdateUserComponent
+    UpdateUserComponent,
+    ListCommentComponent,
+    AddCommentComponent,
+    UpdateCommentComponent,
+    ListTagComponent,
+    AddTagComponent,
+    UpdateTagComponent
   ],
   imports: [
     BrowserModule,

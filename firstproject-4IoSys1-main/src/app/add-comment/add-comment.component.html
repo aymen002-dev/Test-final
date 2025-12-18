@@ -1,0 +1,45 @@
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <h2 class="text-center mb-4">Ajouter un commentaire</h2>
+      <form [formGroup]="commentForm" (ngSubmit)="addComment()">
+        <div class="mb-3">
+          <label for="suggestion_id" class="form-label">ID de la suggestion</label>
+          <input type="number" class="form-control" id="suggestion_id" formControlName="suggestion_id"
+                 [class.is-invalid]="suggestion_id?.invalid && suggestion_id?.touched">
+          <div class="invalid-feedback" *ngIf="suggestion_id?.invalid && suggestion_id?.touched">
+            L'ID de la suggestion est requis et doit être supérieur à 0.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="author" class="form-label">Auteur (optionnel)</label>
+          <input type="text" class="form-control" id="author" formControlName="author">
+        </div>
+
+        <div class="mb-3">
+          <label for="content" class="form-label">Contenu</label>
+          <textarea class="form-control" id="content" rows="4" formControlName="content"
+                    [class.is-invalid]="content?.invalid && content?.touched"></textarea>
+          <div class="invalid-feedback" *ngIf="content?.invalid && content?.touched">
+            Le contenu est requis et doit contenir au moins 5 caractères.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="status" class="form-label">Statut</label>
+          <select class="form-control" id="status" formControlName="status">
+            <option *ngFor="let status of statusList" [value]="status">{{ status }}</option>
+          </select>
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary" [disabled]="commentForm.invalid">Ajouter le commentaire</button>
+        </div>
+      </form>
+      <div class="text-center mt-3">
+        <a routerLink="/comment/list" class="btn btn-secondary">Retour à la liste</a>
+      </div>
+    </div>
+  </div>
+</div>

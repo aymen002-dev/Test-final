@@ -1,0 +1,41 @@
+<div class="container" *ngIf="tagForm">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <h2 class="text-center mb-4">Modifier le tag</h2>
+      <form [formGroup]="tagForm" (ngSubmit)="updateTag()">
+        <div class="mb-3">
+          <label for="name" class="form-label">Nom</label>
+          <input type="text" class="form-control" id="name" formControlName="name"
+                 [class.is-invalid]="name?.invalid && name?.touched">
+          <div class="invalid-feedback" *ngIf="name?.invalid && name?.touched">
+            Le nom est requis et doit contenir au moins 2 caractères.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description (optionnelle)</label>
+          <textarea class="form-control" id="description" rows="3" formControlName="description"></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="color" class="form-label">Couleur (optionnelle)</label>
+          <input type="color" class="form-control" id="color" formControlName="color">
+        </div>
+
+        <div class="mb-3">
+          <label for="status" class="form-label">Statut</label>
+          <select class="form-control" id="status" formControlName="status">
+            <option *ngFor="let status of statusList" [value]="status">{{ status }}</option>
+          </select>
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary" [disabled]="tagForm.invalid">Modifier le tag</button>
+        </div>
+      </form>
+      <div class="text-center mt-3">
+        <a routerLink="/tag/list" class="btn btn-secondary">Retour à la liste</a>
+      </div>
+    </div>
+  </div>
+</div>

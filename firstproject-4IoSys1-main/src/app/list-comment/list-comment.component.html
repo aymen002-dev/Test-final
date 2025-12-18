@@ -1,0 +1,36 @@
+<div class="container">
+    <h1 class="text-center mt-5">Liste des commentaires</h1>
+    <a routerLink="/comment/add" class="btn btn-primary mb-3">Ajouter un commentaire</a>
+    <div class="row mt-2">
+        <div class="col-md-12">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Suggestion ID</th>
+                        <th>Auteur</th>
+                        <th>Contenu</th>
+                        <th>Statut</th>
+                        <th>Date de création</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let comment of comments">
+                        <td>{{ comment.id }}</td>
+                        <td>{{ comment.suggestion_id }}</td>
+                        <td>{{ comment.author }}</td>
+                        <td>{{ comment.content }}</td>
+                        <td>{{ comment.status }}</td>
+                        <td>{{ comment.created_at | date:'short' }}</td>
+                        <td>
+                            <a class="btn btn-sm btn-info text-white me-2" [routerLink]="['/comment/update/', comment.id]">Éditer</a>
+                            <button class="btn btn-sm btn-danger" (click)="deleteComment(comment.id)">Supprimer</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
